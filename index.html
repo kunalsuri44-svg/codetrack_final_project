@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10152b" />
+  <title>CodeTrack | Student Coding Progress</title>
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">&lt;/&gt;</span><span>CodeTrack</span></div>
+      <p class="side-label">WORKSPACE</p>
+      <a class="nav active" href="#dashboard">▦ <span>Dashboard</span></a>
+      <a class="nav" href="#tasks">✓ <span>My tasks</span></a>
+      <a class="nav" href="#challenge">⚡ <span>Daily challenge</span></a>
+      <a class="nav" href="#notes">▤ <span>My notes</span></a>
+      <div class="side-bottom"><div class="avatar">S</div><div><b>Student</b><small>Keep learning daily</small></div></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><span class="eyebrow">YOUR LEARNING SPACE</span><h1>Good work starts with a plan.</h1><p>Build consistency, one coding session at a time.</p></div><button id="themeBtn" class="icon-btn" aria-label="Toggle theme">☼</button></header>
+      <section class="stats" id="dashboard">
+        <article class="stat-card"><span class="stat-icon purple">✓</span><span class="muted">Tasks completed</span><strong id="completedCount">0</strong><small>Keep your streak going</small></article>
+        <article class="stat-card"><span class="stat-icon blue">◷</span><span class="muted">Total tasks</span><strong id="totalCount">0</strong><small>Your learning checklist</small></article>
+        <article class="stat-card"><span class="stat-icon green">↗</span><span class="muted">Completion rate</span><strong id="rate">0%</strong><small>Progress so far</small></article>
+      </section>
+      <section class="panel progress-panel"><div class="section-head"><div><span class="eyebrow">OVERVIEW</span><h2>Your progress</h2></div><span class="pill" id="progressLabel">Just getting started</span></div><div class="progress-track"><div id="progressBar"></div></div><div class="progress-foot"><span id="progressText">0 of 0 tasks completed</span><span id="progressPercent">0%</span></div></section>
+      <section class="two-col">
+        <section class="panel" id="tasks"><div class="section-head"><div><span class="eyebrow">STAY ORGANIZED</span><h2>Today's tasks</h2></div><span class="count-badge" id="taskBadge">0 tasks</span></div>
+          <form id="taskForm" class="inline-form"><input id="taskInput" placeholder="Add a coding task..." maxlength="90" required /><button class="primary-btn" type="submit">+ Add task</button></form>
+          <div id="taskList" class="task-list"></div>
+        </section>
+        <section class="panel challenge" id="challenge"><span class="eyebrow">DAILY CODING PROMPT</span><div class="challenge-symbol">⚡</div><h2 id="challengeTitle">Think like a programmer</h2><p id="challengeText">Write a function that checks whether a number is prime.</p><div class="challenge-footer"><span class="pill">JavaScript • Logic</span><button id="newChallenge" class="text-btn">New prompt ↗</button></div></section>
+      </section>
+      <section class="panel notes-panel" id="notes"><div class="section-head"><div><span class="eyebrow">YOUR KNOWLEDGE BASE</span><h2>Quick notes</h2></div><span class="pill">Saved locally or to Supabase</span></div><form id="noteForm" class="note-form"><input id="noteTitle" placeholder="Note title" maxlength="70" required /><textarea id="noteBody" placeholder="Write what you learned today..." rows="3" maxlength="1000" required></textarea><button class="primary-btn" type="submit">Save note</button></form><div id="notesList" class="notes-list"></div></section>
+      <footer><span>CodeTrack © 2026</span><span id="connectionStatus">Demo mode · Connect Supabase in src/main.js</span></footer>
+    </main>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
